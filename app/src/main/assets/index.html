@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;padding:16px;background:#1f1b4a;color:#f4e8c6;font-family:sans-serif}
+h1{margin:0 0 12px;font-size:24px;color:#f2bc55}
+input{box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:2px solid #3d5cc4;background:#2c1f43;color:#fff;font-size:16px}
+#tags{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+button,a.btn{border:0;border-radius:8px;padding:9px 16px;background:#2c1f43;color:#f4e8c6;font-size:14px;white-space:nowrap}
+button.on,a.btn{background:#f2bc55;color:#1a1026;text-decoration:none;font-weight:bold;display:inline-block}
+.card{background:#2c1f43;border:2px solid #6e2c28;border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:18px}.card p{margin:6px 0 12px;line-height:1.6}small{color:#d9c496}.soon{color:#6d8cf0}
+</style></head><body>
+<h1>Sweft Mods</h1>
+<input id="q" placeholder="ابحث عن مود">
+<div id="tags"></div><div id="list"></div>
+<script>
+let mods=[{name:"Legendary Mod",by:"Sweft",tag:"زعماء",desc:"زعيم Hunter of Dragons مع تحسينات لزعماء اللعبة. يشتغل على Bunny Loader.",url:""}];
+let tag="الكل";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+function draw(){
+  const s=q.value.trim().toLowerCase();
+  tags.replaceChildren(...["الكل",...new Set(mods.map(m=>m.tag))].map(t=>{const b=el("button",t===tag?"on":"",t);b.onclick=()=>{tag=t;draw()};return b}));
+  const found=mods.filter(m=>(tag==="الكل"||m.tag===tag)&&(m.name+" "+m.desc).toLowerCase().includes(s));
+  list.replaceChildren(...found.map(m=>{
+    const c=el("div","card");c.append(el("h2","",m.name),el("small","",m.by+" · "+m.tag),el("p","",m.desc));
+    if(/^https:\/\//.test(m.url)){const a=el("a","btn","تحميل");a.href=m.url;const o=el("a","btn","افتح Bunny Loader");o.href="app://bunny";o.style.marginInlineStart="8px";c.append(a,o)}else c.append(el("span","soon","الرابط قريباً"));
+    return c}));
+  if(!found.length)list.append(el("p","","ما فيه نتائج"));
+}
+q.oninput=draw;draw();
+const src=new URLSearchParams(location.search).get("src");
+if(src)fetch(src,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(Array.isArray(d)){mods=d;draw()}}).catch(()=>{});
+</script></body></html>

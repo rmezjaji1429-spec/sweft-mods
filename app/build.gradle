@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.sweft.mods'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.sweft.mods'
+        minSdk 29
+        targetSdk 34
+        versionCode 2
+        versionName '1.1'
+        def repo = System.getenv('GITHUB_REPOSITORY')
+        def url = repo ? "https://raw.githubusercontent.com/${repo}/main/mods.json" : ''
+        buildConfigField 'String', 'CATALOG_URL', "\"${url}\""
+    }
+    buildFeatures { buildConfig true }
+}
