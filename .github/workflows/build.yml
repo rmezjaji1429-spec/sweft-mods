@@ -16,7 +16,7 @@ jobs:
           gradle-version: '8.9'
       - run: gradle :app:assembleDebug
       - run: |
-          cp app/build/outputs/apk/debug/app-debug.apk SweftMods.apk
-          gh release create "v${{ github.run_number }}" SweftMods.apk --title "Sweft Mods ${{ github.run_number }}" --notes "APK"
+          cp app/build/outputs/apk/debug/app-debug.apk SlimeLoader.apk
+          gh release create "v${{ github.run_number }}" SlimeLoader.apk --title "Slime Loader ${{ github.run_number }}" --notes "APK"
         env:
           GH_TOKEN: ${{ github.token }}
